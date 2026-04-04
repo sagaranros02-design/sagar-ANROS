@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Stylish Login</title>
+  <title>OTP Login</title>
 
   <style>
     body {
       margin: 0;
       font-family: Arial;
-      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      background: linear-gradient(135deg, #1d2671, #c33764);
       height: 100vh;
       display: flex;
       justify-content: center;
@@ -18,8 +18,9 @@
       background: rgba(255,255,255,0.1);
       padding: 30px;
       border-radius: 15px;
-      text-align: center;
       backdrop-filter: blur(10px);
+      text-align: center;
+      width: 300px;
       box-shadow: 0 0 20px rgba(0,0,0,0.5);
     }
 
@@ -49,8 +50,10 @@
       background: #00ccaa;
     }
 
-    #msg {
-      color: yellow;
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: white;
     }
   </style>
 </head>
@@ -58,28 +61,69 @@
 <body>
 
 <div class="box">
-  <h2>Login 🔐</h2>
+  <h2>Email OTP Login 🔐</h2>
 
-  <input type="text" id="username" placeholder="Username"><br>
-  <input type="password" id="password" placeholder="Password"><br>
+  <input type="email" id="email" placeholder="Enter your email"><br>
+  <button onclick="sendOTP()">Send OTP</button>
 
-  <button onclick="login()">Login</button>
+  <br><br>
 
-  <p id="msg"></p>
+  <input type="text" id="otp" placeholder="Enter OTP"><br>
+  <button onclick="verifyOTP()">Verify OTP</button>
+
+  <div id="result"></div>
 </div>
 
-<script>
-  function login() {
-    let user = document.getElementById("username").value;
-    let pass = document.getElementById("password").value;
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 
-    if(user === "admin" && pass === "1234") {
-      document.getElementById("msg").innerHTML = "Login successful ✅";
-      window.location.href = "home.html";
-    } else {
-      document.getElementById("msg").innerHTML = "Wrong username or password ❌";
-    }
+<script>
+(function(){
+  emailjs.init("sDNtdN5uOnHx5QKmW");
+})();
+
+let generatedOTP = "";
+
+function sendOTP() {
+  let email = document.getElementById("email").value;
+
+  if(email === "") {
+    document.getElementById("result").innerHTML = "Enter email first ❗";
+    return;
   }
+
+  generatedOTP = Math.floor(100000 + Math.random() * 900000);
+
+  // Save OTP
+  localStorage.setItem("otp", generatedOTP);
+
+  emailjs.send("service_bkmxzxs","template_xmz8tq6",{
+    email: email,
+    otp: generatedOTP
+  }).then(function() {
+    document.getElementById("result").innerHTML = "OTP Sent to Email 📩";
+  }, function() {
+    document.getElementById("result").innerHTML = "Error sending OTP ❌";
+  });
+}
+
+function verifyOTP() {
+  let userOTP = document.getElementById("otp").value;
+  let savedOTP = localStorage.getItem("otp");
+
+  if(userOTP == savedOTP) {
+    document.getElementById("result").innerHTML = "✅ Login Successful";
+
+    // Save login status
+    localStorage.setItem("loggedIn", "true");
+
+    setTimeout(() => {
+      window.location.href = "home.html";
+    }, 1500);
+
+  } else {
+    document.getElementById("result").innerHTML = "❌ Wrong OTP";
+  }
+}
 </script>
 
 </body>
