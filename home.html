@@ -2,12 +2,52 @@
 <html>
 <head>
   <title>Home</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: black;
+      color: white;
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: red;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+    }
+  </style>
 </head>
 
-<body style="background:black; color:white; text-align:center; padding-top:100px;">
+<body>
 
 <h1>Welcome 🔥</h1>
-<p>You are logged in successfully 😎</p>
+
+<h2 id="user"></h2>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+  // 🔐 PROTECT PAGE
+  if(localStorage.getItem("loggedIn") !== "true"){
+    window.location.href = "index.html";
+  }
+
+  // 👤 SHOW USER NAME
+  let name = localStorage.getItem("username");
+  document.getElementById("user").innerHTML = "Hello, " + name + " 😎";
+
+  // 🚪 LOGOUT
+  function logout(){
+    localStorage.clear();
+    window.location.href = "index.html";
+  }
+</script>
 
 </body>
 </html>
