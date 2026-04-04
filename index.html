@@ -1,12 +1,86 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>sagar ANROS</title>
-</head>
-<body style="text-align:center; font-family:Arial;">
+  <title>Stylish Login</title>
 
-  <h1>Welcome to My Website 🚀</h1>
-  <p>This is my first website using GitHub Pages</p>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      color: white;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #00ffcc;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #00ccaa;
+    }
+
+    #msg {
+      color: yellow;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Login 🔐</h2>
+
+  <input type="text" id="username" placeholder="Username"><br>
+  <input type="password" id="password" placeholder="Password"><br>
+
+  <button onclick="login()">Login</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+  function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user === "admin" && pass === "1234") {
+      document.getElementById("msg").innerHTML = "Login successful ✅";
+      window.location.href = "home.html";
+    } else {
+      document.getElementById("msg").innerHTML = "Wrong username or password ❌";
+    }
+  }
+</script>
 
 </body>
 </html>
