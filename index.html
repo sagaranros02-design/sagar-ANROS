@@ -24,9 +24,7 @@
       box-shadow: 0 0 20px rgba(0,0,0,0.5);
     }
 
-    h2 {
-      color: white;
-    }
+    h2 { color: white; }
 
     input {
       width: 90%;
@@ -34,7 +32,6 @@
       margin: 10px;
       border: none;
       border-radius: 5px;
-      outline: none;
     }
 
     button {
@@ -43,17 +40,11 @@
       border: none;
       border-radius: 5px;
       cursor: pointer;
-      font-weight: bold;
-    }
-
-    button:hover {
-      background: #00ccaa;
     }
 
     #result {
-      margin-top: 20px;
-      font-weight: bold;
       color: white;
+      margin-top: 10px;
     }
   </style>
 </head>
@@ -61,12 +52,12 @@
 <body>
 
 <div class="box">
-  <h2>Email OTP Login 🔐</h2>
+  <h2>OTP Login 🔐</h2>
 
+  <input type="text" id="name" placeholder="Enter your name"><br>
   <input type="email" id="email" placeholder="Enter your email"><br>
-  <button onclick="sendOTP()">Send OTP</button>
 
-  <br><br>
+  <button onclick="sendOTP()">Send OTP</button><br><br>
 
   <input type="text" id="otp" placeholder="Enter OTP"><br>
   <button onclick="verifyOTP()">Verify OTP</button>
@@ -81,47 +72,51 @@
   emailjs.init("sDNtdN5uOnHx5QKmW");
 })();
 
+// 🔥 AUTO LOGIN
+if(localStorage.getItem("loggedIn") === "true"){
+  window.location.href = "home.html";
+}
+
 let generatedOTP = "";
 
 function sendOTP() {
   let email = document.getElementById("email").value;
 
   if(email === "") {
-    document.getElementById("result").innerHTML = "Enter email first ❗";
+    document.getElementById("result").innerHTML = "Enter email ❗";
     return;
   }
 
   generatedOTP = Math.floor(100000 + Math.random() * 900000);
-
-  // Save OTP
   localStorage.setItem("otp", generatedOTP);
 
   emailjs.send("service_bkmxzxs","template_xmz8tq6",{
     email: email,
     otp: generatedOTP
   }).then(function() {
-    document.getElementById("result").innerHTML = "OTP Sent to Email 📩";
+    document.getElementById("result").innerHTML = "OTP Sent 📩";
   }, function() {
-    document.getElementById("result").innerHTML = "Error sending OTP ❌";
+    document.getElementById("result").innerHTML = "Error ❌";
   });
 }
 
 function verifyOTP() {
   let userOTP = document.getElementById("otp").value;
   let savedOTP = localStorage.getItem("otp");
+  let name = document.getElementById("name").value;
 
   if(userOTP == savedOTP) {
-    document.getElementById("result").innerHTML = "✅ Login Successful";
-
-    // Save login status
     localStorage.setItem("loggedIn", "true");
+    localStorage.setItem("username", name);
+
+    document.getElementById("result").innerHTML = "Login Success ✅";
 
     setTimeout(() => {
       window.location.href = "home.html";
-    }, 1500);
+    }, 1000);
 
   } else {
-    document.getElementById("result").innerHTML = "❌ Wrong OTP";
+    document.getElementById("result").innerHTML = "Wrong OTP ❌";
   }
 }
 </script>
